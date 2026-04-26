@@ -1,0 +1,37 @@
+# --- Frontend (employeeClient) ---
+employeeClient/node_modules/
+employeeClient/dist/
+employeeClient/dist-ssr/
+employeeClient/*.local
+employeeClient/logs
+employeeClient/*.log
+employeeClient/npm-debug.log*
+employeeClient/yarn-debug.log*
+employeeClient/yarn-error.log*
+employeeClient/pnpm-debug.log*
+employeeClient/lerna-debug.log*
+employeeClient/.env
+
+# --- Backend (EmpoyeeServer) ---
+EmpoyeeServer/__pycache__/
+EmpoyeeServer/*.py[cod]
+EmpoyeeServer/db.sqlite3
+EmpoyeeServer/.env
+EmpoyeeServer/media/
+
+# --- Virtual Environments ---
+apienv/
+venv/
+env/
+
+# --- Editor & System Files ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
