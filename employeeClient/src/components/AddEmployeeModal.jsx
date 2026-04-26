@@ -3,7 +3,7 @@ import { addEmployeeApi } from '../services/allApis'
 
 function AddEmployeeModal({ isOpen, onClose, onRefresh }) {
   const [formData, setFormData] = useState({
-    iname: "", age: "", department: "", email: "", salary: "", experience: "", picture: ""
+    name: "", age: "", department: "", email: "", salary: "", experience: "", picture: ""
   })
 
   const [preview, setPreview] = useState("")
@@ -15,26 +15,26 @@ function AddEmployeeModal({ isOpen, onClose, onRefresh }) {
   }
 
   const handleSubmit = async () => {
-    const { iname, age, email, department, salary, experience, picture } = formData
-    if (!iname || !age || !email || !department || !salary || !experience || !picture) {
+    const { name, age, email, department, salary, experience, picture } = formData
+    if (!name || !age || !email || !department || !salary || !experience || !picture) {
       alert("Enter valid Inputs")
     } else {
       const employeeData = new FormData()
-      employeeData.append('iname', iname)
+      employeeData.append('name', name)
       employeeData.append('age', age)
       employeeData.append('email', email)
       employeeData.append('department', department)
       employeeData.append('salary', salary)
       employeeData.append('experience', experience)
       employeeData.append('picture', picture)
-      
+
       const response = await addEmployeeApi(employeeData)
       console.log(response)
       if (response.status === 201) {
         alert("Employee added successfully!")
         setPreview("")
         setFormData({
-          iname: "", age: "", department: "", email: "", salary: "", experience: "", picture: ""
+          name: "", age: "", department: "", email: "", salary: "", experience: "", picture: ""
         })
         onRefresh()
         onClose()
@@ -56,18 +56,18 @@ function AddEmployeeModal({ isOpen, onClose, onRefresh }) {
           </div>
           <div className="modal-body p-4">
             <label htmlFor="addfile" className="d-flex justify-content-center mb-3">
-              <img 
-                src={preview ? preview : "https://www.shutterstock.com/image-vector/no-profile-user-avatar-icon-260nw-2479516635.jpg"} 
-                alt="profile preview" 
-                className="rounded-circle" 
-                width="150" 
-                height="150" 
+              <img
+                src={preview ? preview : "https://www.shutterstock.com/image-vector/no-profile-user-avatar-icon-260nw-2479516635.jpg"}
+                alt="profile preview"
+                className="rounded-circle"
+                width="150"
+                height="150"
                 style={{ objectFit: 'cover' }}
               />
               <input type="file" id="addfile" style={{ display: 'none' }} onChange={(e) => handleFileUpload(e)} />
             </label>
 
-            <input type="text" placeholder="Name" className="form-control mb-3" onChange={(e) => setFormData({ ...formData, iname: e.target.value })} />
+            <input type="text" placeholder="Name" className="form-control mb-3" onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
             <input type="text" placeholder="Age" className="form-control mb-3" onChange={(e) => setFormData({ ...formData, age: e.target.value })} />
             <input type="text" placeholder="Email" className="form-control mb-3" onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
             <input type="text" placeholder="Department" className="form-control mb-3" onChange={(e) => setFormData({ ...formData, department: e.target.value })} />

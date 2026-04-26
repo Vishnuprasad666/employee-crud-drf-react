@@ -13,12 +13,12 @@ const ViewEmployeeModal = ({ employee, isOpen, onClose }) => {
             <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
           <div className="modal-body p-4 text-center">
-            <img 
-              src={employee.picture ? (employee.picture.startsWith('http') ? employee.picture : `${base_url}${employee.picture}`) : "https://www.shutterstock.com/image-vector/no-profile-user-avatar-icon-260nw-2479516635.jpg"} 
+            <img
+              src={employee.picture ? (employee.picture.startsWith('http') ? employee.picture : `${base_url}${employee.picture}`) : "https://www.shutterstock.com/image-vector/no-profile-user-avatar-icon-260nw-2479516635.jpg"}
               alt="profile" className="rounded-circle mb-3 shadow-sm" width="150" height="150" style={{ objectFit: 'cover' }}
             />
             <div className="text-start mt-3">
-              <p><strong>Name:</strong> {employee.iname}</p>
+              <p><strong>Name:</strong> {employee.name}</p>
               <p><strong>Age:</strong> {employee.age}</p>
               <p><strong>Email:</strong> {employee.email}</p>
               <p><strong>Department:</strong> {employee.department}</p>

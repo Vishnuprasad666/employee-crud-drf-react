@@ -4,14 +4,14 @@ import base_url from '../services/base_url'
 
 function EditEmployeeModal({ employee, isOpen, onClose, onRefresh }) {
   const [formData, setFormData] = useState({
-    iname: "", age: "", department: "", email: "", salary: "", experience: "", picture: ""
+    name: "", age: "", department: "", email: "", salary: "", experience: "", picture: ""
   })
   const [preview, setPreview] = useState("")
 
   useEffect(() => {
     if (employee) {
       setFormData({
-        iname: employee.iname,
+        name: employee.name,
         age: employee.age,
         department: employee.department,
         email: employee.email,
@@ -33,14 +33,14 @@ function EditEmployeeModal({ employee, isOpen, onClose, onRefresh }) {
   }
 
   const handleUpdate = async () => {
-    const { iname, age, email, department, salary, experience } = formData
-    if (!iname || !age || !email || !department || !salary || !experience) {
+    const { name, age, email, department, salary, experience } = formData
+    if (!name || !age || !email || !department || !salary || !experience) {
       alert("Please fill all fields")
       return
     }
 
     const employeeData = new FormData()
-    employeeData.append('iname', iname)
+    employeeData.append('name', name)
     employeeData.append('age', age)
     employeeData.append('email', email)
     employeeData.append('department', department)
@@ -86,7 +86,7 @@ function EditEmployeeModal({ employee, isOpen, onClose, onRefresh }) {
               <input type="file" id="editfile" style={{ display: 'none' }} onChange={handleFileUpload} />
             </label>
 
-            <input type="text" placeholder="Name" className="form-control mb-3" value={formData.iname} onChange={(e) => setFormData({ ...formData, iname: e.target.value })} />
+            <input type="text" placeholder="Name" className="form-control mb-3" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
             <input type="text" placeholder="Age" className="form-control mb-3" value={formData.age} onChange={(e) => setFormData({ ...formData, age: e.target.value })} />
             <input type="text" placeholder="Email" className="form-control mb-3" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
             <input type="text" placeholder="Department" className="form-control mb-3" value={formData.department} onChange={(e) => setFormData({ ...formData, department: e.target.value })} />

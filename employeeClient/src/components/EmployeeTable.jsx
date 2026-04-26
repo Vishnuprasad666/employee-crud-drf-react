@@ -19,13 +19,13 @@ const EmployeeTable = ({ employees, onEdit, onDelete, onView }) => {
               <td className="px-4 text-muted">{emp.id}</td>
               <td>
                 <div className="d-flex align-items-center gap-3">
-                  <img 
-                    src={emp.picture ? (emp.picture.startsWith('http') ? emp.picture : `${base_url}${emp.picture}`) : 'https://via.placeholder.com/48'} 
-                    alt={emp.iname} 
+                  <img
+                    src={emp.picture ? (emp.picture.startsWith('http') ? emp.picture : `${base_url}${emp.picture}`) : 'https://via.placeholder.com/48'}
+                    alt={emp.name}
                     className="rounded-circle"
-                    style={{ width: '40px', height: '40px', objectFit: 'cover' }} 
+                    style={{ width: '40px', height: '40px', objectFit: 'cover' }}
                   />
-                  <span className="fw-semibold">{emp.iname}</span>
+                  <span className="fw-semibold">{emp.name}</span>
                 </div>
               </td>
               <td>
